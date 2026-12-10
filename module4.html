@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 4 — Let's protect animals</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">🐾 Animals</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="module1.html">1</a>
+      <a href="module2.html">2</a>
+      <a href="module3.html">3</a>
+      <a href="module4.html" class="active">4</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Module 4. Let's protect animals</h1>
+    <p class="muted">Yo'qolib borayotgan hayvonlar va ularni asrash</p>
+
+    <section class="block">
+      <h2>1. Read and listen: Animals in danger</h2>
+      <div id="text"></div>
+    </section>
+
+    <section class="block">
+      <h2>2. True or False?</h2>
+      <div id="tf"></div>
+    </section>
+
+    <!-- Loyiha topshirig'i: oddiy matn, JavaScript kerak emas -->
+    <section class="block">
+      <h2>3. Project: My favourite animal</h2>
+      <p>Sevimli hayvoningiz haqida poster tayyorlang va sinfda 1 daqiqada gapirib bering.</p>
+      <ol class="project">
+        <li>Hayvon rasmini chizing yoki yopishtiring.</li>
+        <li>Rasm ostiga 4–5 ta gap yozing:
+          <ul>
+            <li><i>My favourite animal is a …</i></li>
+            <li><i>It is big / small. It has got …</i></li>
+            <li><i>It can … . It can't … .</i></li>
+            <li><i>It lives in / on … . It eats … .</i></li>
+            <li><i>We can help it: …</i></li>
+          </ul>
+        </li>
+        <li>Posterni sinfda taqdim eting. Loyiha 20 ball bilan baholanadi.</li>
+      </ol>
+    </section>
+
+    <p><a class="btn" href="quiz.html" style="display:inline-block;text-decoration:none">Final quiz ➜</a></p>
+  </main>
+
+  <footer>«Animals: Learn, Play, Protect» · TRICH mustaqil ish, 2026</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    renderReading("text", MODULE4_TEXT);
+    choiceGame("tf", MODULE4_QUESTIONS, "m4_reading");
+  </script>
+</body>
+</html>

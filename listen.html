@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANIMALS</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; background: #fff8e7; text-align: center; margin: 0; }
+        header { background: #ffcc4d; padding: 16px; }
+        header h1 { margin: 0; font-size: 40px; }
+        header p { margin: 4px 0 0; }
+
+        nav { margin: 16px 0; }
+        .menu-btn { font-size: 18px; padding: 10px 20px; margin: 4px; border: 2px solid #ffcc4d;
+                    border-radius: 20px; background: white; cursor: pointer; }
+        .menu-btn.active { background: #ffcc4d; font-weight: bold; }
+
+        .page { display: none; padding: 0 16px 20px; }
+        .page.active { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .card { display: inline-block; vertical-align: top; width: 110px; margin: 8px; padding: 14px;
+                background: wheat; border-radius: 16px; cursor: pointer; transition: transform 0.2s; }
+        .emoji { font-size: 48px; }
+        .card:hover { transform: scale(1.05); }
+        .bounce { animation: bounce 0.6s; }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.2) rotate(-5deg); }
+            60% { transform: scale(0.95) rotate(5deg); }
+        }
+
+        video { width: 100%; max-width: 640px; border-radius: 16px; background: black; }
+
+        .game-btn { font-size: 18px; padding: 10px 18px; margin: 4px; border: none;
+                    border-radius: 12px; background: #ffcc4d; cursor: pointer; }
+        .option { font-size: 56px; margin: 8px; padding: 10px 18px; border: none;
+                  border-radius: 16px; background: wheat; cursor: pointer; }
+        .option.wrong { opacity: 0.3; }
+        #result { font-size: 22px; font-weight: bold; min-height: 30px; }
+        #stars { font-size: 28px; }
+
+        footer { color: #999; font-size: 14px; padding: 20px; }
+        .back { display: inline-block; margin-top: 8px; color: #5a3d00; font-weight: bold; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🐾 Animals</h1>
+        <p>English · 5-sinf</p>
+        <a class="back" href="index.html">⬅ Kursga qaytish</a>
+    </header>
+
+    <nav>
+        <button class="menu-btn active" data-page="learn">📖 Learn</button>
+        <button class="menu-btn" data-page="watch">🎬 Watch</button>
+        <button class="menu-btn" data-page="play">🎧 Play</button>
+    </nav>
+
+    <section id="learn" class="page active">
+        <p>Kartochkani bosing va so'zni eshiting!</p>
+        <div id="cards"></div>
+    </section>
+
+    <section id="watch" class="page">
+        <p>Videoni tomosha qiling. Qaysi hayvonlarni ko'rdingiz?</p>
+        <video id="lessonVideo" controls>
+            <source src="video/animals.mp4" type="video/mp4">
+            Brauzeringiz videoni qo'llab-quvvatlamaydi.
+        </video>
+    </section>
+
+    <section id="play" class="page">
+        <p>So'zni eshiting va to'g'ri hayvonni toping!</p>
+        <button class="game-btn" id="startBtn">▶️ Start</button>
+        <button class="game-btn" id="repeatBtn">🔁 Listen again</button>
+        <p id="stars">⭐️ 0</p>
+        <div id="options"></div>
+        <p id="result"></p>
+    </section>
+
+    <footer>Muallif: UMIDA YAQUBJONOVA · 2026</footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        const animals = [
+            { word: "cat",      emoji: "🐱", uz: "mushuk", sentence: "The cat says meow." },
+            { word: "dog",      emoji: "🐶", uz: "it",     sentence: "The dog can run." },
+            { word: "cow",      emoji: "🐮", uz: "sigir",  sentence: "The cow gives milk." },
+            { word: "horse",    emoji: "🐴", uz: "ot",     sentence: "The horse is big." },
+            { word: "rabbit",   emoji: "🐰", uz: "quyon",  sentence: "The rabbit can jump." },
+            { word: "lion",     emoji: "🦁", uz: "sher",   sentence: "The lion is strong." },
+            { word: "elephant", emoji: "🐘", uz: "fil",    sentence: "The elephant is very big." },
+            { word: "monkey",   emoji: "🐵", uz: "maymun", sentence: "The monkey likes bananas." }
+        ];
+
+        function speak(text) {
+            speechSynthesis.cancel();
+            const message = new SpeechSynthesisUtterance(text);
+            message.lang = "en-US";
+            message.rate = 0.8;
+            speechSynthesis.speak(message);
+        }
+
+        // ===== Menyu: bo'limlarni almashtirish =====
+
+        const pages = document.querySelectorAll(".page");
+        const menuButtons = document.querySelectorAll(".menu-btn");
+        const lessonVideo = document.getElementById("lessonVideo");
+
+        menuButtons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                pages.forEach(function (page) {
+                    page.classList.remove("active");
+                });
+                menuButtons.forEach(function (b) {
+                    b.classList.remove("active");
+                });
+                document.getElementById(btn.dataset.page).classList.add("active");
+                btn.classList.add("active");
+                speechSynthesis.cancel();
+                lessonVideo.pause();
+            });
+        });
+
+        // ===== Kartochkalar =====
+
+        const cardsBox = document.getElementById("cards");
+
+        animals.forEach(function (animal) {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <div class="emoji">${animal.emoji}</div>
+                <h2>${animal.word}</h2>
+                <p>${animal.uz}</p>
+                <p>${animal.sentence}</p>
+            `;
+            card.addEventListener("click", function () {
+                speak(animal.word + ". " + animal.sentence);
+                card.classList.add("bounce");
+                setTimeout(function () {
+                    card.classList.remove("bounce");
+                }, 600);
+            });
+            cardsBox.appendChild(card);
+        });
+
+        // ===== O'yin: "Listen and find" =====
+
+        let currentAnimal = null;
+        let locked = false;
+        let queue = [];
+        let missed = [];
+        let mistake = false;
+        let stars = 0;
+
+        const optionsBox = document.getElementById("options");
+        const result = document.getElementById("result");
+        const starsBox = document.getElementById("stars");
+
+        function shuffle(list) {
+            return list.slice().sort(function () {
+                return Math.random() - 0.5;
+            });
+        }
+
+        function startGame() {
+            queue = shuffle(animals);
+            missed = [];
+            stars = 0;
+            starsBox.textContent = "⭐️ 0";
+            newQuestion();
+        }
+
+        function newQuestion() {
+            if (queue.length === 0) {
+                finishGame();
+                return;
+            }
+
+            locked = false;
+            mistake = false;
+            currentAnimal = queue.shift();
+
+            const others = shuffle(animals.filter(function (a) {
+                return a !== currentAnimal;
+            })).slice(0, 3);
+            const choices = shuffle(others.concat(currentAnimal));
+
+            optionsBox.innerHTML = "";
+            result.textContent = "";
+
+            choices.forEach(function (animal) {
+                const btn = document.createElement("button");
+                btn.className = "option";
+                btn.textContent = animal.emoji;
+                btn.addEventListener("click", function () {
+                    checkAnswer(animal, btn);
+                });
+                optionsBox.appendChild(btn);
+            });
+
+            speak(currentAnimal.word);
+        }
+
+        function checkAnswer(animal, btn) {
+            if (locked) return;            if (animal === currentAnimal) {
+                locked = true;
+                if (!mistake && !missed.includes(currentAnimal)) {
+                    stars = stars + 1;
+                    starsBox.textContent = "⭐️ " + stars;
+                }
+                result.textContent = "✅ Correct! It is a " + currentAnimal.word + ".";
+                speak("Correct!");
+                setTimeout(newQuestion, 1500);
+            } else {
+                result.textContent = "❌ Try again!";
+                btn.classList.add("wrong");
+                speak("Try again");
+                if (!mistake) {
+                    mistake = true;
+                    missed.push(currentAnimal);
+                    queue.push(currentAnimal);
+                }
+            }
+        }
+
+        function finishGame() {
+            currentAnimal = null;
+            optionsBox.innerHTML = "";
+            result.textContent = "🎉 Well done! You got " + stars + " stars out of " + animals.length + ".";
+            speak("Well done!");
+            saveScore("m1_listen", stars * 10);
+        }
+
+        document.getElementById("startBtn").addEventListener("click", startGame);
+
+        document.getElementById("repeatBtn").addEventListener("click", function () {
+            if (currentAnimal) {
+                speak(currentAnimal.word);
+            }
+        });
+    </script>
+</body>
+</html>

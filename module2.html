@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 2 — Describing animals</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">🐾 Animals</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="module1.html">1</a>
+      <a href="module2.html" class="active">2</a>
+      <a href="module3.html">3</a>
+      <a href="module4.html">4</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Module 2. Describing animals</h1>
+    <p class="muted">It has got a long neck. It can run. It can't fly.</p>
+
+    <section class="block">
+      <h2>1. New words</h2>
+      <div id="cards" class="flashcards"></div>
+    </section>
+
+    <!-- Interaktiv topshiriq 1 -->
+    <section class="block">
+      <h2>2. Fill the gaps</h2>
+      <p class="muted">Avval pastdagi so'zni bosing, keyin uni qo'yadigan joyni (?) bosing.</p>
+      <div id="gaps"></div>
+    </section>
+
+    <!-- Interaktiv topshiriq 2 -->
+    <section class="block">
+      <h2>3. Memory game</h2>
+      <p class="muted">Hayvon va u qila oladigan ishni juftlang: fish — swim.</p>
+      <div id="memory"></div>
+    </section>
+
+    <!-- Interaktiv topshiriq 3 -->
+    <section class="block">
+      <h2>4. Guess the animal</h2>
+      <p class="muted">Topishmoqni o'qing va hayvonni toping. Har to'g'ri javob — 10 ball.</p>
+      <div id="riddles"></div>
+    </section>
+
+    <p><a class="btn" href="module3.html" style="display:inline-block;text-decoration:none">Next module ➜</a></p>
+  </main>
+
+  <footer>«Animals: Learn, Play, Protect» · TRICH mustaqil ish, 2026</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    renderFlashcards("cards", MODULE2_WORDS);
+    fillGaps("gaps", MODULE2_GAPS);
+    memoryGame("memory", MODULE2_PAIRS);
+    choiceGame("riddles", MODULE2_RIDDLES, "m2_riddles");
+  </script>
+</body>
+</html>

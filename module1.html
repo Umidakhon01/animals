@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 1 — Animals around us</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">🐾 Animals</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="module1.html" class="active">1</a>
+      <a href="module2.html">2</a>
+      <a href="module3.html">3</a>
+      <a href="module4.html">4</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Module 1. Animals around us</h1>
+    <p class="muted">Yovvoyi va uy hayvonlari · Wild and domestic animals</p>
+
+    <!-- 1-qadam: video -->
+    <section class="block">
+      <h2>1. Watch the video: Where is my home?</h2>
+      <!-- «Where is my home?» videosi: video papkasidagi animals.mp4 -->
+      <video src="video/animals.mp4" controls style="width:100%;border-radius:16px"></video>
+    </section>
+
+    <!-- 2-qadam: flashcard'lar. JavaScript bu blokni to'ldiradi -->
+    <section class="block">
+      <h2>2. Flashcards</h2>
+      <p class="muted">Kartochkani bosing — tarjima chiqadi. 🔊 — so'zni tinglang.</p>
+      <div id="cards" class="flashcards"></div>
+    </section>
+
+    <!-- 3-qadam: o'yin -->
+    <section class="block">
+      <h2>3. Game: Sort the animals</h2>
+      <p class="muted">Hayvon yovvoyimi (wild) yoki uy hayvonimi (domestic)?</p>
+      <div id="sort"></div>
+    </section>
+
+    <!-- 4-qadam: tinglab topish o'yini (muallifning alohida sahifasi) -->
+    <section class="block">
+      <h2>4. Game: Listen and find 🎧</h2>
+      <p class="muted">So'zni eshiting va to'g'ri hayvonni toping. Birinchi urinishda topsangiz — ⭐ yulduz!</p>
+      <a class="btn" href="listen.html" style="display:inline-block;text-decoration:none">Play ➜</a>
+    </section>
+
+    <p><a class="btn" href="module2.html" style="display:inline-block;text-decoration:none">Next module ➜</a></p>
+  </main>
+
+  <footer>«Animals: Learn, Play, Protect» · TRICH mustaqil ish, 2026</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    renderFlashcards("cards", MODULE1_WORDS);
+    sortGame("sort", MODULE1_WORDS);
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sayt telefonda ham to'g'ri ko'rinishi uchun -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animals: Learn, Play, Protect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Yuqori menyu: barcha sahifalarda bir xil -->
+  <header>
+    <a class="logo" href="index.html">🐾 Animals</a>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="module1.html">1</a>
+      <a href="module2.html">2</a>
+      <a href="module3.html">3</a>
+      <a href="module4.html">4</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Salomlashish va ism kiritish -->
+    <div class="hero">
+      <div class="big">🦁🐘🐰</div>
+      <h1>Animals: Learn, Play, Protect</h1>
+      <p class="muted">5-sinf o'quvchilari uchun ingliz tili elektron kursi</p>
+      <p id="hello"></p>
+      <div class="name-row">
+        <input id="studentName" type="text" placeholder="Ismingizni yozing">
+        <button id="saveName" class="btn" style="margin-top:0">Save</button>
+      </div>
+    </div>
+
+    <!-- 4 ta modul. data-score — shu modul balining kaliti -->
+    <h2>Modules</h2>
+    <div class="modules">
+      <a class="module-card" href="module1.html">
+        <div class="icon">🐶</div>
+        <h3>1. Animals around us</h3>
+        <p class="muted">Uy va yovvoyi hayvonlar</p>
+        <p class="score" data-score="m1">0 ball</p>
+      </a>
+      <a class="module-card" href="module2.html">
+        <div class="icon">🦒</div>
+        <h3>2. Describing animals</h3>
+        <p class="muted">Tana a'zolari, sifatlar, can / can't</p>
+        <p class="score" data-score="m2">0 ball</p>
+      </a>
+      <a class="module-card" href="module3.html">
+        <div class="icon">🌴</div>
+        <h3>3. Where animals live</h3>
+        <p class="muted">Yashash joyi va ozuqa</p>
+        <p class="score" data-score="m3">0 ball</p>
+      </a>
+      <a class="module-card" href="module4.html">
+        <div class="icon">🌍</div>
+        <h3>4. Let's protect animals</h3>
+        <p class="muted">O'qish matni va loyiha</p>
+        <p class="score" data-score="m4">0 ball</p>
+      </a>
+    </div>
+
+    <div class="total-box">Your total score: <b id="total">0</b> ball</div>
+
+    <p style="text-align:center"><a class="btn" href="quiz.html" style="display:inline-block;text-decoration:none">Final quiz ➜</a></p>
+  </main>
+
+  <footer>«Animals: Learn, Play, Protect» · TRICH mustaqil ish, 2026</footer>
+
+  <!-- Avval ma'lumotlar, keyin mantiq ulanadi -->
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    renderHome();
+  </script>
+</body>
+</html>

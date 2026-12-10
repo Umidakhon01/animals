@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 3 — Where animals live</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">🐾 Animals</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="module1.html">1</a>
+      <a href="module2.html">2</a>
+      <a href="module3.html" class="active">3</a>
+      <a href="module4.html">4</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Module 3. Where animals live and what they eat</h1>
+    <p class="muted">A cow lives on a farm. It eats grass.</p>
+
+    <section class="block">
+      <h2>1. New words</h2>
+      <div id="cards" class="flashcards"></div>
+    </section>
+
+    <section class="block">
+      <h2>2. Game: Where does it live?</h2>
+      <p class="muted">To'g'ri javobni tanlang.</p>
+      <div id="where"></div>
+    </section>
+
+    <p><a class="btn" href="module4.html" style="display:inline-block;text-decoration:none">Next module ➜</a></p>
+  </main>
+
+  <footer>«Animals: Learn, Play, Protect» · TRICH mustaqil ish, 2026</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    renderFlashcards("cards", MODULE3_WORDS);
+    choiceGame("where", MODULE3_QUESTIONS, "m3_where");
+  </script>
+</body>
+</html>
